@@ -9,7 +9,7 @@ One **important** item to remember is to make sure you **assign an alias to your
 
 The items within `self.template_model` are 100% customizable and are shown in your layout / template editors as so: `{{product_name}}` ect...
 
-```class UserMailer < Devise::Mailer
+`class UserMailer < Devise::Mailer
   include PostmarkRails::TemplatedMailerMixin
 
   helper :application
@@ -35,7 +35,7 @@ The items within `self.template_model` are 100% customizable and are shown in yo
                             company_address: 'Your address'}
     mail to: @admin.email, postmark_template_alias: 'devise_user_confirmation'
   end
-end```
+end`
 
 
 ***
