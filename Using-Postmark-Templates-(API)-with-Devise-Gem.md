@@ -9,7 +9,8 @@ One **important** item to remember is to make sure you **assign an alias to your
 
 The items within `self.template_model` are 100% customizable and are shown in your layout / template editors as so: `{{product_name}}` ect...
 
-`class UserMailer < Devise::Mailer
+```
+class UserMailer < Devise::Mailer
   include PostmarkRails::TemplatedMailerMixin
 
   helper :application
@@ -35,10 +36,27 @@ The items within `self.template_model` are 100% customizable and are shown in yo
                             company_address: 'Your address'}
     mail to: @admin.email, postmark_template_alias: 'devise_user_confirmation'
   end
-end`
+end
+```
 
+Rinse and repeat with unlocks and password mailers, all you will need to know is the urls that you'll be sending the tokens to.
 
-***
+### To finish it all off:
 
+You will need to add a small block to your devise resource model, in this wiki I've used user.rb
 
+```
+class User < ApplicationRecord
+  devise :database_authenticatable, :confirmable,
+         :recoverable, :rememberable, :validatable,
+         :timeoutable, :trackable
 
+  def devise_mailer
+    UserMailer # Must match your mailer class
+  end
+end
+```
+
+Once this is done, restart your rails server, and give it a go! 
+
+I hope this helps you with hooking Postmark Templates (API) into [Devise gem](https://github.com/heartcombo/devise)
